@@ -29,6 +29,11 @@ rest:
 
 ## Changes
 
+- **0.7.1**: `kit locks` reads a ref the flake writes in full (`?ref=refs/tags/<tag>`, `refs/heads/<branch>`) by its
+  short name, so its source is asked by it and its tag's product read from it; such an input stopped the whole run,
+  its source asked for `refs/tags/refs/tags/…`. An input locked at the commit its release branch is at, where no
+  `<product>-*` tag names that commit, is current, its line saying no tag names it (0.6.0's not taken is for a branch
+  moved to such a commit after the one locked).
 - **0.7.0**: the shared rule that a private project is never named in a public one (its repository, packages,
   products, or a name standing for it, in a public project's docs, code comments, tests, examples and commit
   messages; a placeholder stands for it). This README, its notes and its tests name none.

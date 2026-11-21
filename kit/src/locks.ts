@@ -41,6 +41,10 @@ const Lock = z.looseObject({
   ),
 });
 
+// a ref as the flake may write it, in full (`refs/tags/<tag>`, `refs/heads/<branch>`), by its short name, the one the
+// sources are asked by and a release's tag or branch is read from
+const short = (ref: string): string => ref.replace(/^refs\/(?:tags|heads)\//, "");
+
 const source = (o: z.infer<typeof Original> | undefined): string | null =>
   o === undefined
     ? null
@@ -77,9 +81,9 @@ export const inputsOf = (text: string): Result<readonly Input[]> => {
         return {
           name,
           through: typeof key === "string" ? null : key,
-          throughRef: by === undefined ? null : (by.original?.ref ?? "HEAD"),
+          throughRef: by === undefined ? null : short(by.original?.ref ?? "HEAD"),
           url: source(o),
-          ref: o?.ref ?? "HEAD",
+          ref: short(o?.ref ?? "HEAD"),
           rev: o?.rev ?? null,
           locked: node?.locked?.rev ?? null,
           dir: o?.dir === undefined ? null : `${o.dir.replace(/\/+$/, "")}/`,

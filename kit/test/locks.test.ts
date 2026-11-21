@@ -107,6 +107,39 @@ describe("kit locks", () => {
     expect(named("tool").url).toBe("ssh://git@h/x");
     expect(named("local").url).toBeNull();
   });
+  it("reads a ref written in full by its short name, so its tag's product and its source are asked by it", () => {
+    const full = inputsOf(
+      JSON.stringify({
+        version: 7,
+        root: "root",
+        nodes: {
+          root: { inputs: { algo: "algo", main: "main", through: ["algo", "nixpkgs"] } },
+          algo: {
+            inputs: { nixpkgs: "nixpkgs" },
+            locked: { rev: "a".repeat(40), type: "git" },
+            original: { type: "git", url: "ssh://git@h/x", ref: "refs/tags/widget-go-0.2.0" },
+          },
+          main: {
+            locked: { rev: "b".repeat(40), type: "github" },
+            original: { type: "github", owner: "o", repo: "r", ref: "refs/heads/main" },
+          },
+          nixpkgs: {
+            locked: { rev: "c".repeat(40), type: "github" },
+            original: { type: "github", owner: "N", repo: "n" },
+          },
+        },
+      }),
+    );
+    if (!full.ok) expect.fail(full.error.message);
+    const by = (n: string): Input => full.value.find((i) => i.name === n) ?? expect.fail(`no ${n}`);
+    expect(by("algo").ref).toBe("widget-go-0.2.0");
+    expect(productOf(by("algo"))).toBe("widget-go");
+    expect(by("main").ref).toBe("main");
+    expect(by("through").throughRef).toBe("widget-go-0.2.0");
+    expect(lineOf(by("algo"), "a".repeat(40), null, rel(["widget-go-0.3.0"]))).toBe(
+      "flake.lock algo: outdated: locked widget-go-0.2.0 (aaaaaaaaaa), ssh://git@h/x: widget-go-0.3.0 is released: ?ref=widget-go-0.3.0 in flake.nix, then nix flake update algo",
+    );
+  });
   it("says current where the head is the locked commit", () => {
     expect(lineOf(named("tool"), "c".repeat(40), null)).toContain("current");
   });
