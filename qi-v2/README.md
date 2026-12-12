@@ -1,6 +1,6 @@
 # qi-v2: one nixpkgs for every project, a pure shell, and its presets
 
-A flake of its own (`flake.nix`), version 1.1.0 (`lib.version`). It pins one `nixpkgs`; a project takes its releases
+A flake of its own (`flake.nix`), version 1.2.0 (`lib.version`). It pins one `nixpkgs`; a project takes its releases
 by the release branch and follows its `nixpkgs`, so every project at the same qi-v2 version has the same tools.
 
 ```nix
@@ -60,6 +60,9 @@ project.
 
 ## Changes
 
+- **1.2.0**: `nixpkgs` updated on its branch, nixos-26.05 at 1a67909724 (2026-12-09), from ac588ef1c9 (2026-11-08).
+  The presets' tools keep their versions (Go 1.26.10, Rust 1.95.0, GHC 9.10.3, cmake 4.1.6, gcc 15.3.0); what
+  changed is under them. The shell and the presets are 1.1.0's.
 - **1.1.0**: every shell lets in the host's `copilot` (the Copilot CLI), beside `claude`, so either agent runs in
   any project's shell; a host without it has none in the shell either. The tools from `nixpkgs` are 1.0.2's.
 - **1.0.2**: its comments name no other project (the `tex` preset is described by what it sets). The tools are 1.0.1's.

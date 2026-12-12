@@ -232,6 +232,6 @@ export GOMODCACHE="$GOPATH/pkg/mod" GOCACHE="$HOME/.cache/$QI_SHELL_NAME/go-buil
         };
 
     in {
-      lib = { version = "1.1.0"; inherit mkPureShell tex haskell haskellLsp go rust cpp lean releaseImage; };
+      lib = { version = "1.2.0"; inherit mkPureShell tex haskell haskellLsp go rust cpp lean releaseImage; };
     };
 }
