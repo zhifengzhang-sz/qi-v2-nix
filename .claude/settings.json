@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"${CLAUDE_PROJECT_DIR:-.}\" && ./pending.sh 2>&1 || true",
+            "timeout": 30,
+            "statusMessage": "Checking what is not on GitHub"
+          }
+        ]
+      }
+    ]
+  }
+}

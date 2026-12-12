@@ -23,5 +23,9 @@ them are the kit's shared rules, `kit/src/rules.md`.
 
 What this repository owns, gives and takes: `PRODUCTS.md`.
 
+What is done here but not on GitHub (uncommitted changes, commits not pushed, a release in `PRODUCTS.md` not tagged,
+a tag not pushed, a release branch not at its tag): `./pending.sh`, which asks GitHub and changes nothing. A Claude
+Code session here runs it as it starts (`.claude/settings.json`).
+
 The kit's own checks, in a shell with Bun: `cd kit && bun install --frozen-lockfile && bun run check && bun run
 typecheck && bun run test`.
